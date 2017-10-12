@@ -1,0 +1,6 @@
+# Create a VM
+1. [Create a Linux virtual machine with the Azure portal_](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal)
+  * 4 cores, 16 GB RAM, OS: Ubuntu 16.04
+  * Open port 80
+
+2. [Install Ruby on Rails with rbenv](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-16-04)
