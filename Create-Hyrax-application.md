@@ -10,3 +10,7 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
    * Installed Ruby 2.4.2 ```rbenv install 2.4.2```
    * Rails 5.1.4 (Did not run ```echo "gem: --no-document" > ~/.gemrc``` as I didn't want to skip the docs)
    * Node.js for javascript runtime
+
+4. Install [Hyrax pre-requisites](https://github.com/samvera/hyrax/#prerequisites)
+   1. Solr version >= 5.x 
+      * [Install Solr 5.5.4](https://www.digitalocean.com/community/tutorials/how-to-install-solr-5-2-1-on-ubuntu-14-04)
