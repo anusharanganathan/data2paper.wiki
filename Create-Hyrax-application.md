@@ -11,7 +11,8 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
    * Rails 5.1.4 (Did not run ```echo "gem: --no-document" > ~/.gemrc``` as I didn't want to skip the docs)
    * Node.js for javascript runtime
 
-4. Install [Hyrax pre-requisites](https://github.com/samvera/hyrax/#prerequisites)
+4. Install [Hyrax pre-requisites](https://github.com/samvera/hyrax/#prerequisites)  
+   __NOTE: Solr and Fedora are not needed for dev mode.__ 
    1. [Solr version >= 5.x](https://github.com/anusharanganathan/data2paper/wiki/Install-Solr-5.x)
    2. [Fedora version >= 4.5.1](https://github.com/anusharanganathan/data2paper/wiki/Install-Fedora-4.7.1
    3. Install Redis ```sudo apt-get install redis-server && sudo systemctl enable redis-server.service```
