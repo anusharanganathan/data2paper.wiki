@@ -37,4 +37,4 @@ Restart Jetty
 sudo systemctl restart jetty9
 ```
 
-check the fcrepo is running by visiting http://localhost:8080/fcrepo-webapp-4.7.1/
+check fcrepo is running by visiting http://localhost:8080/fcrepo-webapp-4.7.1/
