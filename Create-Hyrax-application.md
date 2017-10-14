@@ -8,3 +8,5 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
 
 3. [Install Ruby on Rails with rbenv](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-16-04)
    * Installed Ruby 2.4.2 ```rbenv install 2.4.2```
+   * Rails 5.1.4
+   * Node.js for javascript runtime
