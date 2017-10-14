@@ -12,5 +12,4 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
    * Node.js for javascript runtime
 
 4. Install [Hyrax pre-requisites](https://github.com/samvera/hyrax/#prerequisites)
-   1. Solr version >= 5.x 
-      * [Install Solr 5.5.4](https://www.digitalocean.com/community/tutorials/how-to-install-solr-5-2-1-on-ubuntu-14-04)
+   1. [Solr version >= 5.x](https://github.com/anusharanganathan/data2paper/wiki/Install-Solr-5.x)
