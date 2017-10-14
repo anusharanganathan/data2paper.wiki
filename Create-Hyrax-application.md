@@ -16,3 +16,12 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
    1. [Solr version >= 5.x](https://github.com/anusharanganathan/data2paper/wiki/Install-Solr-5.x)
    2. [Fedora version >= 4.5.1](https://github.com/anusharanganathan/data2paper/wiki/Install-Fedora-4.7.1
    3. Install Redis ```sudo apt-get install redis-server && sudo systemctl enable redis-server.service```
+   4. Install Sqlite ``` sudo apt-get install sqlite3 libsqlite3-dev```
+
+5. Generate the rails app
+```rails _5.1.4_ new data2paper -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.rc1/template.rb```
+
+6. Fetch Solr, Fedora and start the application
+```
+bundle exec rails hydra:server
+```
