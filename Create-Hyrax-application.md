@@ -4,6 +4,7 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
    * 4 cores, 16 GB RAM, OS: Ubuntu 16.04
    * Open port 80
 
-2. [Create a new user for the application](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04) called _appuser_
+2. [Create a new user for the application](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04) called _appuser_ and ssh as that user
 
 3. [Install Ruby on Rails with rbenv](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-16-04)
+   * Installed Ruby 2.4.2 ```rbenv install 2.4.2```
