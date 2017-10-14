@@ -13,4 +13,5 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
 
 4. Install [Hyrax pre-requisites](https://github.com/samvera/hyrax/#prerequisites)
    1. [Solr version >= 5.x](https://github.com/anusharanganathan/data2paper/wiki/Install-Solr-5.x)
-   2. [Fedora version >= 4.5.1](https://github.com/anusharanganathan/data2paper/wiki/Install-Fedora-4.7.1)
+   2. [Fedora version >= 4.5.1](https://github.com/anusharanganathan/data2paper/wiki/Install-Fedora-4.7.1
+   3. Install Redis ```sudo apt-get install redis-server && sudo systemctl enable redis-server.service```
