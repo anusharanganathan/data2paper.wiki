@@ -44,27 +44,28 @@ cd ~/data2paper
 mkdir -p shared/pids shared/sockets shared/log
 ```
 
-## Create systemd scripts
+## Create systemd scripts and enable the service
 copy the files ~/data2paper/docs/puma.service and ~/data2paper/docs/puma.sock to /etc/systemd/system/ 
 ```
 sudo cp docs/puma* /etc/systemd/system/ 
 ```
 
-# After installing or making changes to either puma.socket or puma.service.
+After installing or making changes to either puma.socket or puma.service, reload the systemctl daemon
 ```
 sudo systemctl daemon-reload
 ```
 
-# Enable both socket and service so they start on boot.  
+Enable both socket and service so they start on boot.  
 ```
 sudo systemctl enable puma.socket puma.service
 ```
 
-# Initial start up. The Requires directive in puma.service ensures the socket is started before the service.
+Initial start up. The Requires directive in puma.service ensures the socket is started before the service.
 ```
 sudo systemctl start puma.socket puma.service
 ```
-# Check status of both socket and service.
+
+Check status of both socket and service.
 ```
 sudo systemctl status puma.socket puma.service
 ```
