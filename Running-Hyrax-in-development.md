@@ -2,6 +2,14 @@ You can Run (Start and stop) each of the services individually.
 
 Recommend using screen to run all of the services in development mode interactively
 
+## Start Fedora and Solr with the Jetty wrapper
+```
+cd ~/dataPaperCompanion
+rake jetty:start
+```
+
+Alternatively, Fedora and Solr can be started using their wrappers
+
 ## Fedora
 To start Fedora from the console (using the Fedora packaged with Hyrax)
 ```
