@@ -45,7 +45,7 @@ mkdir -p shared/pids shared/sockets shared/log
 ```
 
 ## Create systemd scripts and enable the service
-copy the files ~/data2paper/docs/puma.service and ~/data2paper/docs/puma.sock to /etc/systemd/system/ 
+copy the files [docs/puma.service](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/puma.service) and [docs/puma.socket](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/puma.socket) to /etc/systemd/system/ 
 ```
 sudo cp docs/puma* /etc/systemd/system/ 
 ```
