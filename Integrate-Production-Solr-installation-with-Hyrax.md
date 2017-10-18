@@ -1,0 +1,1 @@
+Have not done this for Data2paper dev. Using the Solr bundled with Hyrax instead.
