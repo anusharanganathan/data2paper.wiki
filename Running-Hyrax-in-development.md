@@ -3,7 +3,7 @@ You can Run (Start and stop) each of the services individually.
 Recommend using screen to run all of the services in development mode interactively
 
 ## Fedora
-To start Fedora from the console
+To start Fedora from the console (using the Fedora packaged with Hyrax)
 ```
 cd ~/data2paper
 fcrepo_wrapper
@@ -11,7 +11,7 @@ fcrepo_wrapper
 _Note: If the application has [[Fedora 4 Installed|Install Fedora 4.7.1]] and [[integrated|Integrate Production Fedora 4 installation with Hyrax]], you do not need to start Fedora 4 in screen_
 
 ## Solr
-To start Solr from the console 
+To start Solr from the console (using the Solr packaged with Hyrax)
 ```
 cd ~/data2paper
 solr_wrapper
