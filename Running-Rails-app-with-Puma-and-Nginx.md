@@ -87,3 +87,54 @@ Replace the line `server_name localhost;` with `server_name dev.data2paper.org;`
 ```sudo systemctl restart nginx.service```
 
 5. Visit http://dev.data2paper.org and test that the page is being served
+
+## Setup an SSl certificate with Nginx and LetsEncrypt
+
+### Enable UFW and setup a basic firewall
+Reference:     
+[https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04#step-seven-%E2%80%94-set-up-a-basic-firewall]()  
+
+See what profile application are available
+```
+sudo ufw app list
+```
+Install OpenSSH application profile
+```
+sudo ufw allow OpenSSH
+```
+Enable UFW
+```
+sudo ufw enable
+```
+Check the status
+```
+sudo ufw status
+```
+
+### Secure Nginx with Let's Encrypt
+Reference:     
+[https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04]()  
+
+1. Enable port 80 and 443 outbound traffic in Azure portal    
+data2paperdev - Networking - Add Outbound port
+
+2. Follow instructions in [Step 1 — Installing Certbot](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-1-%E2%80%94-installing-certbot)
+
+3. Follow instructions in [Step 2 — Setting up Nginx](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-2-%E2%80%94-setting-up-nginx)
+
+4. Follow instructions in [Step 3 — Updating the Firewall](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-3-%E2%80%94-updating-the-firewall)
+
+5. __IMPORTANT__ Obtaining a test ssl certificate    
+Similar to the next step, but run with the additional argument `--test-cert`.    
+__Note:__ If there are errors, you may get locked out and so it is safe to first do this. I got locked out for an hour due to authz errors (port 80 was not opened in Azure portal for inbound traffic)    
+`sudo certbot --test-cert --nginx -d dev.data2paper.org`    
+Selected option to configured with http traffic redirected to https.
+
+6. Follow instructions in [Step 4 — Obtaining an SSL Certificate](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-4-%E2%80%94-obtaining-an-ssl-certificate)        
+__Important__ You should get the message a certificate already exists. Select re-install    
+`sudo certbot --nginx -d dev.data2paper.org`    
+Selected option to configured with http traffic redirected to https.
+
+7. Follow instructions in [Step 5 — Updating Diffie-Hellman Parameters](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-5-%E2%80%94-updating-diffie-hellman-parameters)
+
+8. Follow instructions in [Step 6 — Setting Up Auto Renewal](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-6-%E2%80%94-setting-up-auto-renewal)
