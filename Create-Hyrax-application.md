@@ -26,3 +26,5 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
 bundle exec rails hydra:server
 ```
 7. See [[Running Hyrax in development]] to run the application
+
+8. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
