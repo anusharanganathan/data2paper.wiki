@@ -72,3 +72,18 @@ sudo systemctl status puma.socket puma.service
 
 Visit the web page http://data2paper_dev_ip_address
 
+## Add a DNS entry to the VM (for example dev.data2paper.org)
+
+1. Get the public IP address from the Azure portal. 
+
+2. Visit Google domains and add a custom resource record for the data2paper domain.    
+For example `dev    A    1h    52.166.126.144`
+
+3. Edit the site in Ngnix, add the server name, save and exit    
+```sudo vim /etc/nginx/sites-enabled/data2paper```    
+Replace the line `server_name localhost;` with `server_name dev.data2paper.org;`    
+
+4. Restart Nginx    
+```sudo systemctl restart nginx.service```
+
+5. Visit http://dev.data2paper.org and test that the page is being served
