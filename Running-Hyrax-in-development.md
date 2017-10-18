@@ -24,7 +24,7 @@ To start the rails server from the console
 cd ~/data2paper
 bundle exec rails s
 ```
-_Note: If the application is configured for [[Running Rails app with Puma and Nginx]], you do not need to start the rails server in screen_
+_Note: If the application is configured for [[Running Rails app with Puma and Nginx with SSL certificate]], you do not need to start the rails server in screen_
 
 ## Sidekiq
 ```
