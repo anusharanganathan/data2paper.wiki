@@ -1,7 +1,7 @@
 Reference:    
-    (https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04)    
-    [https://stackoverflow.com/questions/42217660/cannot-run-puma-upstart-script-on-ubuntu-16-04]()    
-    [https://github.com/puma/puma/blob/master/docs/systemd.md]()    
+    https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04    
+    https://stackoverflow.com/questions/42217660/cannot-run-puma-upstart-script-on-ubuntu-16-04    
+    https://github.com/puma/puma/blob/master/docs/systemd.md    
 
 ## Install rbenv-vars Plugin
 ```
@@ -34,9 +34,9 @@ Add the line to the file, save and exit
 
 ## Configure Puma
 __Note: Puma is already installed in Hyrax__
-See [https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04#configure-puma]()
+See https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04#configure-puma
 
-The configuration file after all the changes, looks like [https://github.com/anusharanganathan/data2paper/blob/hyrax/config/puma.rb]()
+The configuration file after all the changes, looks like https://github.com/anusharanganathan/data2paper/blob/hyrax/config/puma.rb
 
 Create the shared directories mentioned in the puma config
 ```
@@ -92,7 +92,7 @@ Replace the line `server_name localhost;` with `server_name dev.data2paper.org;`
 
 ### Enable UFW and setup a basic firewall
 Reference:     
-[https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04#step-seven-%E2%80%94-set-up-a-basic-firewall]()  
+https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04#step-seven-%E2%80%94-set-up-a-basic-firewall  
 
 See what profile application are available
 ```
@@ -113,7 +113,7 @@ sudo ufw status
 
 ### Secure Nginx with Let's Encrypt
 Reference:     
-[https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04]()  
+https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04 
 
 1. Enable port 80 and 443 outbound traffic in Azure portal    
 data2paperdev - Networking - Add Outbound port
