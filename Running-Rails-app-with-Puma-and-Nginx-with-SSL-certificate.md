@@ -1,5 +1,5 @@
 Reference:    
-    [https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04]()    
+    (https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04)    
     [https://stackoverflow.com/questions/42217660/cannot-run-puma-upstart-script-on-ubuntu-16-04]()    
     [https://github.com/puma/puma/blob/master/docs/systemd.md]()    
 
