@@ -25,3 +25,4 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
 ```
 bundle exec rails hydra:server
 ```
+7. See [[Running Hyrax in development]] to run the application
