@@ -22,8 +22,14 @@ _Note: If the application has [[Solr Installed|Install Solr 5.x]] and [[integrat
 To start the rails server from the console
 ```
 cd ~/data2paper
-Bundle exec rails s
+bundle exec rails s
 ```
 _Note: If the application is configured for [[Running Rails app with Puma and Nginx]], you do not need to start the rails server in screen_
 
+## Sidekiq
+```
+cd ~/data2paper
+sidekiq
+```
+__Note__ This may require bundle exec depending on how you use Ruby
 
