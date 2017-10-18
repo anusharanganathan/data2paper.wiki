@@ -28,3 +28,4 @@ bundle exec rails hydra:server
 7. See [[Running Hyrax in development]] to run the application
 
 8. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
+   * Restart the rails server (or puma service) and then visit [/sidekiq](http://localhost/sidekiq) to see the Sidekiq web app
