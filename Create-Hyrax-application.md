@@ -17,7 +17,45 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
    2. [Fedora version >= 4.5.1](https://github.com/anusharanganathan/data2paper/wiki/Install-Fedora-4.7.1)
    3. Install Redis ```sudo apt-get install redis-server && sudo systemctl enable redis-server.service```
    4. Install Sqlite ``` sudo apt-get install sqlite3 libsqlite3-dev```
-
+   5. Install Fits
+      - Download Fits
+        ```
+        cd /home/appuser 
+        wget http://projects.iq.harvard.edu/files/fits/files/fits-1.0.5.zip
+        unzip fits-1.0.5.zip
+        ```
+      - Make fits.sh an executable 
+        ```
+        cd fits-1.0.5/
+        chmod a+x fits.sh
+        ```
+      - Test fits.sh -h return a value 
+        ```
+        ./fits.sh -h
+        ```
+      - Add full path for fits.sh to $PATH
+        Add the full path for fits.sh to $PATH
+        ```
+        PATH=/home/appuser/fits-1.0.5/fits.sh:$PATH
+        ```
+        Add this to the file ~/.profile
+        ```
+        vim ~/.profile
+        ```
+        After modifications, my path in the looks like
+        ```
+        PATH="$HOME/bin:$HOME/.local/bin:$PATH:$HOME/fits-1.0.5/fits.sh"
+        ```
+      - Also modify config/initializers/hyrax.rb and set the full path for fits in it
+        ```
+        config.fits_path = "/home/appuser/fits-1.0.5/fits.sh"
+        ```
+   6. Install Libre office for derivtaives    
+        If ```which soffice``` returns a path, you're done. if not,install libre office    
+        ```
+        sudo apt install libreoffice-common
+        ```
+        Test ```which soffice``` returns a path
 5. Generate the rails app
 ```rails _5.1.4_ new data2paper -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.rc1/template.rb```
 
