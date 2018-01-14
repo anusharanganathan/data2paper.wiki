@@ -24,4 +24,6 @@
    Header: location = http://dev.data2paper.org/concern/data_papers/79407x16z?locale=en
    ```
 
+### Try API methods in Postman
+
 An example [postman collection is added to the docs](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/Data2paper.api.postman_collection.json) to try these two commands in postman
