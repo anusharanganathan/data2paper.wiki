@@ -12,3 +12,6 @@ https://github.com/anusharanganathan/data2paper/wiki/Using-the-data2paper-api-to
 
 Submissions using emails    
 Template preview - https://dev.data2paper.org/rails/mailers/
+
+Example repository page   
+https://dev.data2paper.org/example_repo_page
