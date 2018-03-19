@@ -67,3 +67,5 @@ bundle exec rails hydra:server
    * Restart the rails server (or puma service) and then visit [/sidekiq](http://localhost/sidekiq) to see the Sidekiq web app
 
 8. See [[Running Hyrax in development]] to run the application
+
+Next [Configure SSL certificate using Lets Encrypt with NGinx](https://github.com/anusharanganathan/data2paper/wiki/Running-Rails-app-with-Puma-and-Nginx-with-SSL-certificate)
