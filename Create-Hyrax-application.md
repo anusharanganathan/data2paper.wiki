@@ -16,7 +16,22 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
    1. [Solr version >= 5.x](https://github.com/anusharanganathan/data2paper/wiki/Install-Solr-5.x)
    2. [Fedora version >= 4.5.1](https://github.com/anusharanganathan/data2paper/wiki/Install-Fedora-4.7.1)
    3. Install Redis ```sudo apt-get install redis-server && sudo systemctl enable redis-server.service```
-   4. Install Sqlite ``` sudo apt-get install sqlite3 libsqlite3-dev```
+   4. Install Postgres and create user
+      - Install postgres
+        ``` 
+        sudo apt-get update && sudo apt-get install postgresql postgresql-contrib libpq-dev
+        ```
+      - Create postgres user
+        ```
+        sudo -u postgres createuser -s data2paper
+        ```
+      - Set the password for the user
+        ```
+        sudo -u postgres psql # set the password
+        \password data2paper
+        # enter password and confirm
+        \q
+        ```
    5. Install Fits
       - Download Fits
         ```
@@ -56,16 +71,44 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
         sudo apt install libreoffice-common
         ```
         Test ```which soffice``` returns a path
-5. Generate the rails app
-```rails _5.1.4_ new data2paper -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.rc1/template.rb```
 
-6. Fetch Solr, Fedora and start the application
+5. **Either** Generate the rails app
+    ```rails _5.1.4_ new data2paper -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.rc1/template.rb```
+
+5. **OR** Clone the Data2paper repository
+   1. Clone the repository ```git clone https://github.com/anusharanganathan/data2paper.git```
+   2. Install the gems 
+      ```
+      bundle install
+      ```
+7. Create a file with the environment variables
+    Generate the secret key for cookies
+    ```
+    rake secret
+    ```
+    Create the file for environment variables (using [rbenv-vars plugin](https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04))
+    ```
+    vim .rbenv-vars
+    ```
+    Add the key and values similar to https://github.com/anusharanganathan/data2paper/wiki/Settings-for-rbenv-vars
+
+8. Create the database and run the migrations    
+   __Note__ Currently need to change the password in config/database.yml    
+    ```
+    bundle exec rake db:create
+    ```
+    Run the migrations 
+    ```
+    bundle exec rake db:migrate
+    ```
+
+9. Fetch Solr, Fedora and start the application
 ```
 bundle exec rails hydra:server
 ```
-7. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
+10. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
    * Restart the rails server (or puma service) and then visit [/sidekiq](http://localhost/sidekiq) to see the Sidekiq web app
 
-8. See [[Running Hyrax in development]] to run the application
+Next: [[Running Hyrax in development]] to run the application
 
-Next [Configure SSL certificate using Lets Encrypt with NGinx](https://github.com/anusharanganathan/data2paper/wiki/Running-Rails-app-with-Puma-and-Nginx-with-SSL-certificate)
+Next: [Configure SSL certificate using Lets Encrypt with NGinx](https://github.com/anusharanganathan/data2paper/wiki/Running-Rails-app-with-Puma-and-Nginx-with-SSL-certificate)
