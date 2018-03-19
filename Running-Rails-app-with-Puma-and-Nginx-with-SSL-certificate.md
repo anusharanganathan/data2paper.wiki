@@ -21,9 +21,7 @@ Add the line to the file, save and exit
 ```
 SECRET_KEY_BASE=your_generated_secret_which_you_copied
 ```
-
-
-### Add the file .rbenv-vars to .gitignore
+Add the file .rbenv-vars to .gitignore
 ```
 vim .gitignore
 ```
@@ -31,7 +29,23 @@ Add the line to the file, save and exit
 ```
 .rbenv-vars
 ```
+## Install Nginx    
+Install Nginx    
+```sudo apt-get install nginx```
 
+Configure the site    
+Create a file in /etc/nginx/sites-available/data2paper    
+An example site is available in [docs/data2paper](https://raw.githubusercontent.com/anusharanganathan/data2paper/master/docs/data2paper-3000) if using Puma    
+An example site is available in [docs/data2paper-3000](https://raw.githubusercontent.com/anusharanganathan/data2paper/master/docs/data2paper-3000) if running the webserver on port 3000
+
+Enable the site    
+```
+ln -s /etc/nginx/sites-available/data2paper /etc/nginx/sites-enabled/data2paper
+```
+Restart Nginx to put the changes into effect    
+```
+sudo service nginx restart
+```
 ## Configure Puma
 __Note: Puma is already installed in Hyrax__
 See https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04#configure-puma
@@ -44,7 +58,7 @@ cd ~/data2paper
 mkdir -p shared/pids shared/sockets shared/log
 ```
 
-## Create systemd scripts and enable the service
+### Create systemd scripts and enable the service
 copy the files [docs/puma.service](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/puma.service) and [docs/puma.socket](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/puma.socket) to /etc/systemd/system/ 
 ```
 sudo cp docs/puma* /etc/systemd/system/ 
