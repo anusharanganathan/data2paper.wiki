@@ -37,6 +37,7 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
         ```
         cd /home/appuser 
         wget http://projects.iq.harvard.edu/files/fits/files/fits-1.0.5.zip
+        sudo apt-get install unzip
         unzip fits-1.0.5.zip
         ```
       - Make fits.sh an executable 
