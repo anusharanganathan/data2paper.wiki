@@ -33,6 +33,7 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
         \q
         ```
    5. Install Fits
+      - Install Java if not already installed. [Instructions](https://github.com/anusharanganathan/data2paper/wiki/Install-Solr-5.x#install-java-8)
       - Download Fits
         ```
         cd /home/appuser 
@@ -71,7 +72,9 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
         ```
         sudo apt install libreoffice-common
         ```
-        Test ```which soffice``` returns a path
+        Test ```which soffice``` returns a path <br/><br/>
+   7. Install image magic    
+      ```sudo apt-get install imagemagick```
 
 5. **Either** Generate the rails app
     ```rails _5.1.4_ new data2paper -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.rc1/template.rb```
