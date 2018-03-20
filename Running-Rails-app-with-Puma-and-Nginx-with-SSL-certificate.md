@@ -134,8 +134,7 @@ Replace the line `server_name localhost;` with `server_name dev.data2paper.org;`
 
 ### Secure Nginx with Let's Encrypt
 Reference:     
-https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04    
-[Saved to file](https://github.com/anusharanganathan/data2paper/tree/master/docs/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04.pdf)
+https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04
 
 1. Enable port 80 and 443 outbound traffic in Azure portal    
 data2paperdev - Networking - Add Outbound port
