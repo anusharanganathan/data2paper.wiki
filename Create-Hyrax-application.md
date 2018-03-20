@@ -6,12 +6,14 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
 
 2. [Create a new user for the application](https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04) called _appuser_ and ssh as that user
 
-3. [Install Ruby on Rails with rbenv](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-16-04)
+3. Install [node.js using the ppa](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-16-04#how-to-install-using-a-ppa)
+    This is needed for runtime of app
+
+4. [Install Ruby on Rails with rbenv](https://www.digitalocean.com/community/tutorials/how-to-install-ruby-on-rails-with-rbenv-on-ubuntu-16-04)
    * Installed Ruby 2.4.2 ```rbenv install 2.4.2```
    * Rails 5.1.4 (Did not run ```echo "gem: --no-document" > ~/.gemrc``` as I didn't want to skip the docs)
-   * Node.js for javascript runtime
 
-4. Install [Hyrax pre-requisites](https://github.com/samvera/hyrax/#prerequisites)  
+5. Install [Hyrax pre-requisites](https://github.com/samvera/hyrax/#prerequisites)  
    __NOTE: Solr and Fedora are not needed for dev mode.__ 
    1. [Solr version >= 5.x](https://github.com/anusharanganathan/data2paper/wiki/Install-Solr-5.x)
    2. [Fedora version >= 4.5.1](https://github.com/anusharanganathan/data2paper/wiki/Install-Fedora-4.7.1)
@@ -79,7 +81,7 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
 5. **Either** Generate the rails app
     ```rails _5.1.4_ new data2paper -m https://raw.githubusercontent.com/samvera/hyrax/v2.0.0.rc1/template.rb```
 
-5. **OR** Clone the Data2paper repository
+6. **OR** Clone the Data2paper repository
    1. Clone the repository ```git clone https://github.com/anusharanganathan/data2paper.git```
    2. Install the gems 
       ```
@@ -107,9 +109,10 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
     ```
 
 9. Fetch Solr, Fedora and start the application
-```
-bundle exec rails hydra:server
-```
+    ```
+    bundle exec rails hydra:server
+    ```
+
 10. [Setup an admin user](https://github.com/samvera/hyrax/wiki/Making-Admin-Users-in-Hyrax)
     * Sign up as a new user at the url /users/sign_up
     * Assign the admin role to the user
