@@ -26,4 +26,4 @@
 
 ### Try API methods in Postman
 
-An example [postman collection is added to the docs](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/Data2paper.api.postman_collection.json) to try these two commands in postman
+An example [postman collection is added to the docs](https://github.com/anusharanganathan/data2paper/blob/master/docs/Data2paper.api.postman_collection.json) to try these two commands in postman
