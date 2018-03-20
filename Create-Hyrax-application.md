@@ -1,4 +1,6 @@
-Steps to create a Hyrax application for data2paper phase 4, with the aim of upgrading the application from Sufia to Hyrax.
+Steps to Install data2paper
+
+**Reference: All online sources and documents referred to in this document are detailed [here](https://github.com/anusharanganathan/data2paper/issues/61#issue-307035808)**
 
 1. [Create a Linux virtual machine with the Azure portal](https://docs.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal)
    * 4 cores, 16 GB RAM, OS: Ubuntu 16.04
