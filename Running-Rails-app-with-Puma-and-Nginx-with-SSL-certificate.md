@@ -63,7 +63,7 @@ sudo ufw app list
 Install OpenSSH and Nginx application profile
 ```
 sudo ufw allow OpenSSH
-sudo ufw allow Nginx\ Full
+sudo ufw allow 'Nginx Full'
 ```
 Enable UFW
 ```
