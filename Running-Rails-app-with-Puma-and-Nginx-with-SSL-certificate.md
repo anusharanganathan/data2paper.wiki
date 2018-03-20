@@ -173,4 +173,8 @@ Selected option to configured with http traffic redirected to https.
     ```
     sudo service nginx restart
     ```
-8. Follow instructions in [Step 6 — Setting Up Auto Renewal](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-6-%E2%80%94-setting-up-auto-renewal)
+
+8. Test the SSL certificate     
+      Visit https://www.ssllabs.com/ssltest/analyze.html?d=dev.data2paper.org
+
+9. Follow instructions in [Step 6 — Setting Up Auto Renewal](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-6-%E2%80%94-setting-up-auto-renewal)
