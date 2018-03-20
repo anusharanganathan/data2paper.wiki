@@ -87,7 +87,14 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
       ```
       bundle install
       ```
-7. Create a file with the environment variables
+
+7. Create a file with the environment variables    
+    Install rbenv-vars plugin
+    ```
+    cd ~/.rbenv/plugins
+    git clone https://github.com/sstephenson/rbenv-vars.git
+    cd ~/data2paper/
+    ```
     Generate the secret key for cookies
     ```
     rake secret
@@ -96,7 +103,11 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
     ```
     vim .rbenv-vars
     ```
-    Add the key and values similar to https://github.com/anusharanganathan/data2paper/wiki/Settings-for-rbenv-vars
+    Add the key and values similar to https://github.com/anusharanganathan/data2paper/wiki/Settings-for-rbenv-vars    
+    Test the file can be read fine with rbenv
+    ```
+    rbenv vars
+    ```
 
 8. Create the database and run the migrations    
    __Note__ Currently need to change the password in config/database.yml    
