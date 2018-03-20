@@ -42,10 +42,36 @@ Enable the site
 ```
 ln -s /etc/nginx/sites-available/data2paper /etc/nginx/sites-enabled/data2paper
 ```
+Disable the default site if it exists
+```
+rm /etc/nginx/sites-enabled/default
+```
 Restart Nginx to put the changes into effect    
 ```
 sudo service nginx restart
 ```
+### Enable UFW and setup a basic firewall
+Reference:     
+https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04#step-seven-%E2%80%94-set-up-a-basic-firewall  
+
+See what profile application are available
+```
+sudo ufw app list
+```
+Install OpenSSH and Nginx application profile
+```
+sudo ufw allow OpenSSH
+sudo ufw allow Nginx\ Full
+```
+Enable UFW
+```
+sudo ufw enable
+```
+Check the status
+```
+sudo ufw status
+```
+
 ## Configure Puma
 __Note: Puma is already installed in Hyrax__
 See https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04#configure-puma
@@ -102,28 +128,7 @@ Replace the line `server_name localhost;` with `server_name dev.data2paper.org;`
 
 5. Visit http://dev.data2paper.org and test that the page is being served
 
-## Setup an SSl certificate with Nginx and LetsEncrypt
-
-### Enable UFW and setup a basic firewall
-Reference:     
-https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-16-04#step-seven-%E2%80%94-set-up-a-basic-firewall  
-
-See what profile application are available
-```
-sudo ufw app list
-```
-Install OpenSSH application profile
-```
-sudo ufw allow OpenSSH
-```
-Enable UFW
-```
-sudo ufw enable
-```
-Check the status
-```
-sudo ufw status
-```
+## Setup an SSL certificate with Nginx and LetsEncrypt
 
 ### Secure Nginx with Let's Encrypt
 Reference:     
