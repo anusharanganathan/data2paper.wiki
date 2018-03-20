@@ -110,8 +110,16 @@ Steps to create a Hyrax application for data2paper phase 4, with the aim of upgr
 ```
 bundle exec rails hydra:server
 ```
-10. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
-   * Restart the rails server (or puma service) and then visit [/sidekiq](http://localhost/sidekiq) to see the Sidekiq web app
+10. [Setup an admin user](https://github.com/samvera/hyrax/wiki/Making-Admin-Users-in-Hyrax)
+    * Sign up as a new user at the url /users/sign_up
+    * Assign the admin role to the user
+    ```
+    admin = Role.create(name: "admin")
+    admin.users << User.find_by_user_key( "your_admin_users_email@fake.email.org" )
+    admin.save
+    ```
+11. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
+    * Restart the rails server (or puma service) and then visit [/sidekiq](http://localhost/sidekiq) to see the Sidekiq web app
 
 Next: [[Running Hyrax in development]] to run the application
 
