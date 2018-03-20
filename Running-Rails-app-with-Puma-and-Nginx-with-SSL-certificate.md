@@ -2,7 +2,8 @@ Reference:
     https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04    
     https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04    
     https://stackoverflow.com/questions/42217660/cannot-run-puma-upstart-script-on-ubuntu-16-04    
-    https://github.com/puma/puma/blob/master/docs/systemd.md    
+    https://github.com/puma/puma/blob/master/docs/systemd.md   
+    **All online sources and documents referred to in this document are detailed [here](https://github.com/anusharanganathan/data2paper/issues/61#issue-307035808)** 
 
 ## Install rbenv-vars Plugin
 ```
