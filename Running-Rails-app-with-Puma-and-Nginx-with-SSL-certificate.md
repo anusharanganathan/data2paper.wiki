@@ -1,5 +1,6 @@
 Reference:    
-    https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04    
+    https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04
+    https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04    
     https://stackoverflow.com/questions/42217660/cannot-run-puma-upstart-script-on-ubuntu-16-04    
     https://github.com/puma/puma/blob/master/docs/systemd.md    
 
@@ -134,6 +135,8 @@ Replace the line `server_name localhost;` with `server_name dev.data2paper.org;`
 Reference:     
 https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04 
 
+file:///home/anusha/Documents/projects/data2paper/notes/doc/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04.pdf
+
 1. Enable port 80 and 443 outbound traffic in Azure portal    
 data2paperdev - Networking - Add Outbound port
 
@@ -154,6 +157,21 @@ __Important__ You should get the message a certificate already exists. Select re
 `sudo certbot --nginx -d dev.data2paper.org`    
 Selected option to configured with http traffic redirected to https.
 
-7. Follow instructions in [Step 5 — Updating Diffie-Hellman Parameters](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-5-%E2%80%94-updating-diffie-hellman-parameters)
-
+7. Follow instructions in [Step 5 — Updating Diffie-Hellman Parameters](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-5-%E2%80%94-updating-diffie-hellman-parameters)    
+    Generate a strong Diffie-Hellman group to strengthen security. This command will generate a 2048-bit group
+    ```
+    sudo openssl dhparam -out /etc/ssl/certs/dhparam.pem 2048
+    ```
+    Add or Replace the location of ssl_dhparam in the nginx site config. Edit the file /etc/nginx/sites-available/data2paper
+    ```
+    ssl_dhparam /etc/ssl/certs/dhparam.pem;
+    ```
+    Test the configuration to make sure that there are no syntax errors in any of the Nginx files
+    ```
+    sudo nginx -t
+    ```
+    If no problems were found, restart Nginx to enable the changes
+    ```
+    sudo service nginx restart
+    ```
 8. Follow instructions in [Step 6 — Setting Up Auto Renewal](https://www.digitalocean.com/community/tutorials/how-to-secure-nginx-with-let-s-encrypt-on-ubuntu-16-04#step-6-%E2%80%94-setting-up-auto-renewal)
