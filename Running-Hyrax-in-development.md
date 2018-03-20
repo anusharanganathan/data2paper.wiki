@@ -36,6 +36,14 @@ To start the rails server from the console
 cd ~/data2paper
 bundle exec rails s
 ```
+To bind the server to 127.0.0.1 and pass in the environment
+```
+RAILS_ENV=development bundle exec rails server -b 127.0.0.1
+```
+If using unicorn rails
+```
+RAILS_ENV=development bundle exec unicorn -p 3000 -o 127.0.0.1
+```
 _Note: If the application is configured for [[Running Rails app with Puma and Nginx with SSL certificate]], you do not need to start the rails server in screen_
 
 ## Sidekiq
