@@ -118,7 +118,11 @@ bundle exec rails hydra:server
     admin.users << User.find_by_user_key( "your_admin_users_email@fake.email.org" )
     admin.save
     ```
-11. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
+11. Run the [rake task](https://github.com/anusharanganathan/data2paper/issues/39#issuecomment-367465744) to disable features not used
+    ```
+    bundle exec rake features:set["show_deposit_agreement:false","active_deposit_agreement_acceptance:false","assign_admin_set:false","batch_upload:false"]
+    ```
+12. [Install and configure Sidekiq](https://github.com/samvera/hyrax/wiki/Using-Sidekiq-with-Hyrax/7ba419c98b744c0f6db10aa055d7beedd41625bf)
     * Restart the rails server (or puma service) and then visit [/sidekiq](http://localhost/sidekiq) to see the Sidekiq web app
 
 Next: [[Running Hyrax in development]] to run the application
