@@ -26,7 +26,7 @@ Try the data2paper API at [demo.data2paper.org](https://demo.data2paper.org/)
    Response: 201
    Header: location = http://demo.data2paper.org/concern/data_papers/79407x16z?locale=en
    ```
-Now that you have added the data paper,you can [login](https://demo.data2paper.org/users/sign_in?locale=en) to data2paper, and view the data paper in the [dashboard](https://demo.data2paper.org/dashboard/my/works?locale=en). Also, the URL of the data paper is in the location header of the response received in step 2.
+Now that you have added the data paper on behalf of the author, the author can [login](https://demo.data2paper.org/users/sign_in?locale=en) to data2paperusing their ORCID credentials, and view the data paper in the [dashboard](https://demo.data2paper.org/dashboard/my/works?locale=en). Also, the URL of the data paper is in the location header of the response received in step 2.
 
 ### Try API methods in Postman
 
