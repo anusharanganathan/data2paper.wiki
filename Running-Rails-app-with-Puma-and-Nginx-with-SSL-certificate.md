@@ -78,7 +78,7 @@ sudo ufw status
 __Note: Puma is already installed in Hyrax__
 See https://www.digitalocean.com/community/tutorials/how-to-deploy-a-rails-app-with-puma-and-nginx-on-ubuntu-14-04#configure-puma
 
-The configuration file after all the changes, looks like https://github.com/anusharanganathan/data2paper/blob/hyrax/config/puma.rb
+The configuration file after all the changes, looks like https://github.com/anusharanganathan/data2paper/blob/master/config/puma.rb
 
 Create the shared directories mentioned in the puma config
 ```
@@ -87,7 +87,7 @@ mkdir -p shared/pids shared/sockets shared/log
 ```
 
 ### Create systemd scripts and enable the service
-copy the files [docs/puma.service](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/puma.service) and [docs/puma.socket](https://github.com/anusharanganathan/data2paper/blob/hyrax/docs/puma.socket) to /etc/systemd/system/ 
+copy the files [docs/puma.service](https://github.com/anusharanganathan/data2paper/blob/master/docs/puma.service) and [docs/puma.socket](https://github.com/anusharanganathan/data2paper/blob/master/docs/puma.socket) to /etc/systemd/system/ 
 ```
 sudo cp docs/puma* /etc/systemd/system/ 
 ```
