@@ -11,7 +11,14 @@ Rails restart enabled with puma
 ```
 rails restart
 ```
-To restart puma
+To stop systemctl puma and run interactively
 ```
-sudo systemctl restart puma.socket puma.service
+sudo disable puma.socket puma.service
+sudo systemctl stop puma.socket puma.service
+$ puma
+```
+To restart systemctl puma
+```
+sudo enable puma.socket puma.service
+sudo systemctl start puma.socket puma.service
 ```
